@@ -1,0 +1,87 @@
+<%= render Layout::WithSidebarComponent.new(
+  title: "Conversations",
+  subtitle: "Manage conversations for this transcript",
+  actions: link_to("New Chat", new_transcript_conversation_path(@transcript), 
+    class: "text-sm bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700 transition-colors duration-200")
+) do |component| %>
+  <% component.with_sidebar do %>
+    <%= turbo_frame_tag "conversations_list" do %>
+      <div class="space-y-2">
+        <% @conversations.each do |conversation| %>
+          <div class="p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+            <%= link_to transcript_conversation_path(@transcript, conversation), 
+                class: "block" do %>
+              <h3 class="font-medium text-gray-900 text-sm"><%= conversation.nickname %></h3>
+              <p class="text-xs text-gray-500 mt-1">
+                <%= conversation.conversation_messages.count %> messages
+              </p>
+              <p class="text-xs text-gray-400 mt-1">
+                <%= conversation.created_at.strftime("%b %d, %Y") %>
+              </p>
+            <% end %>
+          </div>
+        <% end %>
+        
+        <% if @conversations.empty? %>
+          <div class="text-center py-4 text-gray-500 text-sm">
+            No conversations yet.<br>
+            Start a new chat to begin!
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% component.with_main_content do %>
+    <!-- Transcript Header -->
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-gray-900 mb-2"><%= @transcript.nickname %></h1>
+      <p class="text-sm text-gray-500">
+        Created <%= @transcript.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+      </p>
+    </div>
+
+    <!-- Transcript Content -->
+    <div class="mb-8">
+      <h3 class="text-lg font-semibold text-gray-900 mb-4">Transcript Content</h3>
+      <div class="prose max-w-none">
+        <div class="bg-gray-50 rounded-lg p-4 text-gray-800 whitespace-pre-wrap">
+          <%= @transcript.content %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Conversation Area -->
+    <div class="border-t border-gray-200 pt-6">
+      <%= form_with model: [@transcript, @transcript.conversations.build], 
+          local: true,
+          class: "space-y-4" do |form| %>
+        
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900">Start a Conversation</h3>
+          <div class="flex items-center space-x-2">
+            <label class="text-sm font-medium text-gray-700">AI Model:</label>
+            <%= form.collection_select :language_model_id, 
+                  LanguageModel.all, 
+                  :id, 
+                  :title,
+                  { include_blank: false },
+                  { class: "px-3 py-1 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" } %>
+          </div>
+        </div>
+        
+        <div>
+          <%= form.text_area :initial_message, 
+                placeholder: "Ask a question about this transcript...",
+                rows: 4,
+                class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none text-base" %>
+        </div>
+        
+        <div class="flex justify-end">
+          <%= form.submit "Start Chat", 
+                class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

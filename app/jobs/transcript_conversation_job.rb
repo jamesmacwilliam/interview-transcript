@@ -13,6 +13,6 @@ class TranscriptConversationJob < ApplicationJob
       conversation.conversation_messages.create(role: :assistant, content: response[:content])
     end
 
-    Turbo::StreamsChannel.broadcast_refresh_to(conversation, :messages)
+    Turbo::StreamsChannel.broadcast_refresh_to([conversation, :messages])
   end
 end

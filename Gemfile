@@ -34,6 +34,8 @@ gem "devise"
 # LLM
 gem "ruby_llm"
 
+gem "view_component"
+
 gem "solid_queue"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem

@@ -1,0 +1,67 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-6">
+      <%= link_to "← Back to Transcripts", transcripts_path, 
+          class: "text-blue-600 hover:text-blue-500 font-medium" %>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+        <h1 class="text-2xl font-bold text-gray-900 mb-6">Create New Transcript</h1>
+        
+        <%= form_with model: @transcript, 
+            local: true,
+            class: "space-y-6" do |form| %>
+          
+          <% if @transcript.errors.any? %>
+            <div class="bg-red-50 border border-red-200 rounded-md p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-red-800">
+                    There were <%= pluralize(@transcript.errors.count, "error") %> with your submission:
+                  </h3>
+                  <div class="mt-2 text-sm text-red-700">
+                    <ul class="list-disc list-inside space-y-1">
+                      <% @transcript.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                      <% end %>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+
+          <div>
+            <%= form.label :nickname, "Transcript Name", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= form.text_field :nickname, 
+                  placeholder: "e.g., Interview with John Doe",
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+            <p class="mt-1 text-sm text-gray-500">A short name to identify this transcript</p>
+          </div>
+
+          <div>
+            <%= form.label :content, "Transcript Content", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= form.text_area :content, 
+                  rows: 12,
+                  placeholder: "Paste your interview transcript content here...",
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y" %>
+            <p class="mt-1 text-sm text-gray-500">The full text of your interview transcript</p>
+          </div>
+
+          <div class="flex justify-end space-x-4">
+            <%= link_to "Cancel", transcripts_path, 
+                class: "px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200" %>
+            <%= form.submit "Create Transcript", 
+                class: "px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-6">
+      <%= link_to "← Back to Transcript", transcript_path(@transcript), 
+          class: "text-blue-600 hover:text-blue-500 font-medium" %>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+        <h1 class="text-2xl font-bold text-gray-900 mb-6">Start New Conversation</h1>
+        
+        <%= form_with model: [@transcript, @transcript.conversations.build], 
+            local: true,
+            class: "space-y-6" do |form| %>
+          
+          <div>
+            <%= form.label :nickname, "Conversation Name", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= form.text_field :nickname, 
+                  placeholder: "e.g., Questions about AI topics",
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+          </div>
+
+          <div>
+            <%= form.label :language_model_id, "AI Model", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= form.collection_select :language_model_id, 
+                  LanguageModel.all, 
+                  :id, 
+                  :title,
+                  { prompt: "Choose an AI model" },
+                  { class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" } %>
+          </div>
+
+          <div class="flex justify-end space-x-4">
+            <%= link_to "Cancel", transcript_path(@transcript), 
+                class: "px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200" %>
+            <%= form.submit "Start Conversation", 
+                class: "px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

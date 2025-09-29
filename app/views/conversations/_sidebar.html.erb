@@ -1,0 +1,47 @@
+<div class="space-y-2">
+  <% @transcript.conversations.order(created_at: :desc).each do |conversation| %>
+    <div class="p-3 rounded-lg border transition-colors duration-200 <%= conversation == @current_conversation ? 'bg-blue-50 border-blue-200' : 'border-gray-200 hover:bg-gray-50' %>">
+      <div class="flex items-start justify-between">
+        <div class="flex-1 min-w-0">
+          <%= link_to conversation_path(@transcript, conversation), 
+              class: "block" do %>
+            <h3 class="font-medium text-gray-900 text-sm truncate" id="conversation-name-<%= conversation.id %>">
+              <%= conversation.nickname %>
+            </h3>
+            <p class="text-xs text-gray-500 mt-1">
+              <%= conversation.conversation_messages.count %> messages
+            </p>
+            <p class="text-xs text-gray-400 mt-1">
+              <%= conversation.created_at.strftime("%b %d, %Y") %>
+            </p>
+          <% end %>
+        </div>
+        <button onclick="editConversationName(<%= conversation.id %>)" 
+                class="ml-2 p-1 text-gray-400 hover:text-gray-600 transition-colors duration-200">
+          <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Inline edit form (hidden by default) -->
+      <div id="edit-form-<%= conversation.id %>" class="hidden mt-2">
+        <%= form_with model: [@transcript, conversation], 
+            url: transcript_conversation_path(@transcript, conversation),
+            method: :patch,
+            local: false,
+            class: "flex space-x-2" do |form| %>
+          <%= form.text_field :nickname, 
+                value: conversation.nickname,
+                class: "flex-1 px-2 py-1 text-sm border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500" %>
+          <%= form.submit "Save", 
+                class: "px-2 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700" %>
+          <button type="button" onclick="cancelEdit(<%= conversation.id %>)" 
+                  class="px-2 py-1 text-xs bg-gray-300 text-gray-700 rounded hover:bg-gray-400">
+            Cancel
+          </button>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

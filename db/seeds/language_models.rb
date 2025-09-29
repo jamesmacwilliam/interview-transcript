@@ -1,7 +1,7 @@
 # Seed top 5 LanguageModels from OpenRouter
 top_models = [
   {
-    openrouter_name: "x-ai/grok-beta",
+    openrouter_name: "x-ai/grok-4-fast",
     title: "Grok 4"
   },
   {

@@ -1,0 +1,47 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-6">
+      <%= link_to "← Back to Transcripts", transcripts_path, 
+          data: { turbo_frame: :_top },
+          class: "text-blue-600 hover:text-blue-500 font-medium" %>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <!-- Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sticky top-8">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-semibold text-gray-900"><%= title %></h2>
+            <% if actions %>
+              <%= actions %>
+            <% end %>
+          </div>
+          
+          <% if sidebar %>
+            <%= sidebar %>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="lg:col-span-3">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+          <!-- Header -->
+          <div class="p-6 border-b border-gray-200">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2"><%= title %></h1>
+            <% if subtitle %>
+              <p class="text-gray-600"><%= subtitle %></p>
+            <% end %>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6">
+            <% if main_content %>
+              <%= main_content %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

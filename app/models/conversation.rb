@@ -6,4 +6,5 @@ class Conversation < ApplicationRecord
 
   validates :nickname, presence: true
   validates :nickname, uniqueness: { scope: :transcript_id }
+  validates :language_model_id, presence: true
 end
